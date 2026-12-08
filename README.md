@@ -1,14 +1,20 @@
 # Event-Driven Filtering & Constrained Optimal Control under Point-Process Arrivals
 
-Can using the *timing* of bursty observations improve state estimation and constrained decisions, rather than just updating on a clock?
+Can when observations arrive improve estimation and decisions? This project tests that question in a synthetic Hawkes-driven simulator, a capped inventory problem, and a damped bench rotor.
 
-This project will build one continuous-time simulation and estimation engine, then test the same control interface on simulated execution/inventory and benign robotics disturbance rejection. **Status: project scaffold and research protocol. No implemented estimators, solvers, or benchmark results yet.**
+| Study | Verified result |
+|---|---|
+| Filtering | 5,000 held-out trials, all completed. In the unknown-regime case, mean per-trial state RMSE fell from **0.24263** for a fixed-model Kalman filter to **0.12117** for the bootstrap particle filter. The exact mixture ablation found a much smaller incremental timing benefit: **0.12052 → 0.11868**. For correctly specified models, the exact Kalman filter slightly outperformed the finite-particle approximation. |
+| Constrained control | 64 paired seeds per track. Both mean cost differences favored the intensity-aware policy, but **neither 95% paired interval excluded zero**. Across 7,680 decisions, neither controller violated its stated limits or used a fallback. |
+| C++ benchmark | Median native event-to-action was **24.9 µs**, compared with **1,137.0 µs** for the Python reference on the same small audited problem. Native p99 was **258.6 µs**. This is not a real-time or deployment guarantee. |
 
-- [Mathematical model](docs/mathematical_model.md)
-- [Evaluation protocol](docs/benchmark_protocol.md)
-- [Milestones and repository layout](docs/roadmap.md)
-- [Draft project summary](website/index.html)
+[Working paper (PDF)](reports/working_paper.pdf) · [Reproduce the studies](docs/reproduction.md) · [Mathematical model](docs/mathematical_model.md) · [Benchmark protocol](docs/benchmark_protocol.md) · [Roadmap and closeout](docs/roadmap.md)
 
-**First implementation milestone:** a reproducible two-channel Hawkes simulator and exact linear-Gaussian event-to-event reference in Python, with analytic tests before starting C++17/Eigen.
+## Evidence
 
-Synthetic research only. No live order routing, market-performance claims, hardware deployment, or real-time guarantees.
+- [Filtering report and analysis](results/filter/REPORT.md), including the paired timestamp-versus-marks-only ablation. Frozen config: [filter](configs/frozen_filter_eval.json).
+- [Inventory/rotor control and independent reference](results/control/method.md). Frozen config: [control](configs/frozen_control_eval.json).
+- [Native build and tests](cpp/README.md) and [latency summary](results/native/latency.json). This benchmark excludes the end-to-end PF driver.
+- [Executive summary source](website/index.html) and deterministic SVG figures.
+
+The size of the filter improvement depends on the two synthetic mode hypotheses, changes in the conditional jump model, and use of timestamps; it should not be attributed to timestamps alone. No live order routing, trading-performance claims, hardware deployment, or general deadline guarantees.

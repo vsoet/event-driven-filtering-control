@@ -1,20 +1,53 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reproducible Hawkes-process filtering, paired constrained control experiments, and native latency evidence.">
 <title>Event-Driven Filtering &amp; Constrained Control</title>
 <style>
-body{margin:0;background:#f5f8fb;color:#172c42;font:1rem/1.65 system-ui,sans-serif}
-main{max-width:51rem;margin:auto;padding:clamp(2rem,8vw,6rem) 1rem}
-p{max-width:65ch}h1{font-size:clamp(2.15rem,6vw,4.4rem);line-height:1.03;letter-spacing:-.04em;margin:.4em 0}
-section{background:#fff;border:1px solid #cfdce8;border-radius:.45rem;padding:1rem;margin-top:1.2rem}
-.tag{color:#24538b;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
-a{color:#154a82}a:focus-visible{outline:3px solid #ad5900}
-</style></head><body><main>
-<p class="tag">Research portfolio · Project kickoff</p>
+:root{--ink:#18354e;--muted:#455d74;--accent:#166557;--line:#d6e1ec;--wash:#f6f9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+header{background:#152f47;color:white;padding:clamp(2rem,6vw,4.5rem) max(1rem,calc((100vw - 64rem)/2))}
+main{width:min(64rem,calc(100% - 2rem));margin:auto}
+p{max-width:69ch}h1{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.03;letter-spacing:-.042em;margin:.38em 0;max-width:18ch}
+h2{font-size:clamp(1.55rem,3.5vw,2.4rem);line-height:1.15;margin:.35em 0}
+section{margin:2rem 0}.tag{color:var(--accent);font-weight:750;letter-spacing:.09em;text-transform:uppercase;font-size:.77rem}
+header .tag{color:#add8fa}header p{color:#e0e9f3}
+a{color:#14548b;text-underline-offset:.18em}a:focus-visible{outline:3px solid #a75402;outline-offset:3px}
+header nav{display:flex;flex-wrap:wrap;gap:.65rem}header nav a{color:white;padding:.45rem .7rem;border:1px solid #87a9c8;border-radius:.35rem;text-decoration:none;font-weight:650}
+header nav a:first-child{background:#e2effa;color:var(--ink)}
+.summary,figure{background:white;border:1px solid var(--line);border-radius:.5rem;padding:.9rem}
+.summary{border-left:4px solid var(--accent);margin-top:1.1rem}
+figure{margin:1rem 0}figure img{display:block;width:min(100%,49rem);height:auto;margin:auto}
+figcaption,.note,footer{color:var(--muted);font-size:.9rem}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:.4rem;background:white}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;white-space:nowrap;padding:.4rem .55rem;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}thead{background:#e7eff7}footer{margin-top:2rem;padding:1rem 0;border-top:1px solid var(--line)}
+</style></head><body>
+<header>
+<p class="tag">Research portfolio &middot; Synthetic benchmarks</p>
 <h1>Event-Driven Filtering &amp; Constrained Control</h1>
-<p>What can a filter and controller learn from when observations arrive, when events come in bursts rather than on a clock?</p>
-<section aria-labelledby="scope"><h2 id="scope">Project scope</h2>
-<p>Build a common asynchronous simulation engine, compare Kalman and particle filters, then evaluate constrained policies for simulated inventory and benign robotics disturbance rejection.</p></section>
-<section aria-labelledby="current"><h2 id="current">Current milestone</h2>
-<p>The research plan is ready. The first implementation will verify multivariate Hawkes simulation and exact event-to-event linear propagation against independent references. No benchmark results yet.</p>
-<p><a href="https://github.com/vsoet/event-driven-filtering-control">Repository and mathematical plan</a></p></section>
+<p>What do bursts in observation timing tell a filter, and when does forecasting those bursts help a controller?</p>
+<nav aria-label="Project resources"><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/reports/working_paper.pdf">Working paper (PDF)</a><a href="https://github.com/vsoet/event-driven-filtering-control">Repository</a><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/docs/reproduction.md">Reproduction</a></nav>
+</header>
+<main>
+<p class="summary">The paired filter study scored 5,000 of 5,000 predeclared trials. In the unknown-regime case, the mean per-trial state RMSE was 0.2426 for the fixed-model Kalman baseline and 0.1212 for the particle filter. The point estimates favored intensity-aware MPC in both 64-pair studies, but neither paired interval excluded zero. The native event-to-action replay had a 24.9 microsecond median (1137.0 for the Python reference), for the audited small problem only.</p>
+<section id="filter"><p class="tag">01 &middot; Paired estimation trial</p><h2>When timing carries information</h2>
+<p>For fully observed exogenous clocks with known parameters, event times do not add information about an independent state. When the excitation regime is hidden and affects the state, an event and the preceding silence can change the relative weight of competing models.</p>
+<figure><img src="assets/filter.svg" alt="Bars of per-trial state RMSE for the Kalman and particle filters in five arrival conditions. Numeric values are in the following table."><figcaption>Mean per-trial state RMSE for the two estimators. Final evaluation: 1,000 predeclared paired trials per condition.</figcaption></figure>
+<div class="scroll" tabindex="0" role="region" aria-label="Filter comparison"><table><thead><tr><th scope="col">Arrival condition</th><th scope="col">Kalman RMSE</th><th scope="col">PF RMSE</th><th scope="col">Completed</th></tr></thead><tbody><tr><th scope="row">Poisson</th><td>0.1125</td><td>0.1137</td><td>1,000 / 1,000</td></tr>
+<tr><th scope="row">Subcritical</th><td>0.1127</td><td>0.1138</td><td>1,000 / 1,000</td></tr>
+<tr><th scope="row">Near critical</th><td>0.1177</td><td>0.1195</td><td>1,000 / 1,000</td></tr>
+<tr><th scope="row">Fixed mismatch</th><td>0.1181</td><td>0.1198</td><td>1,000 / 1,000</td></tr>
+<tr><th scope="row">Unknown regime</th><td>0.2426</td><td>0.1212</td><td>1,000 / 1,000</td></tr></tbody></table></div>
+</section>
+<section id="control"><p class="tag">02 &middot; Constrained decisions</p><h2>One optimizer, two synthetic applications</h2>
+<p>Nominal and intensity-aware MPC use matching constraints and paired exogenous random inputs. The inventory reference checks the unconstrained finite-horizon HJB and a separately refined constrained solution on a matching deterministic instance.</p>
+<figure><img src="assets/control.svg" alt="Paired confidence intervals for cost differences, each compared against zero on its own scale."><figcaption>Negative differences favor intensity-aware MPC. Each track has its own cost scale; the bars are not comparable across tracks.</figcaption></figure>
+<div class="scroll" tabindex="0" role="region" aria-label="Control comparison"><table><thead><tr><th scope="col">Track</th><th scope="col">Nominal</th><th scope="col">Aware</th><th scope="col">Difference [95% interval]</th></tr></thead><tbody><tr><th scope="row">Inventory</th><td>0.2245</td><td>-0.1160</td><td>-0.3405 [-0.7010, +0.0200]</td></tr>
+<tr><th scope="row">Bench rotor</th><td>10.5486</td><td>10.4770</td><td>-0.0716 [-0.1686, +0.0253]</td></tr></tbody></table></div>
+</section>
+<section id="native"><p class="tag">03 &middot; Native audit</p><h2>Correctness before speed</h2>
+<p>The audited small event-to-action replay measured <strong>24.9 &micro;s median</strong>, 258.6 &micro;s p99, and 422.9 &micro;s maximum, with 0 over-1-ms calls out of 320. These are binding-inclusive observations on the audit host, not deployment deadlines.</p>
+<p><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/results/native/latency.json">Full native timing evidence</a></p></section>
+<footer>Academic simulation research. No claims of trading performance, hardware validation or guaranteed real-time operation.</footer>
 </main></body></html>

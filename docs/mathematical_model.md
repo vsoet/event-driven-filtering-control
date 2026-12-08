@@ -28,3 +28,10 @@ Use identical model inputs, information and feasible actions when comparing nomi
 - **Finance:** start with one-dimensional simulated inventory, a hard inventory cap and bounded execution rate. Derive the finite-horizon HJB with terminal penalty and feasible boundary actions. The unconstrained quadratic case is the analytic check; with hard caps use an independently refined constrained dynamic-programming/HJB reference unless an explicit solution is proved. If adding stochastic fills, enforce cap feasibility at jump destinations by modeling side-dependent admissible quotes, fill rejection or another stated mechanism. Do not claim one generic closed form for Avellaneda–Stoikov and quadratic execution.
 - **Robotics:** use the same QP interface on a benign damped rotary plant with bounded actuator torque and bursty external disturbances. Simulate only; no weapon, targeting, or deployment use. Compare nominal versus intensity-aware costs and prediction under matched disturbance draws.
 - **QP:** keep expected excitation terms exogenous to the optimization where necessary to preserve convexity. Check feasibility and KKT residuals against a reference before attempting fast native execution. Explicitly report failure and safe fallback behavior.
+
+## References
+
+- [Hawkes (1971), spectra of self-exciting and mutually exciting point processes](https://doi.org/10.1093/biomet/58.1.83).
+- [Ogata (1981), thinning for point-process simulation](https://doi.org/10.1109/TIT.1981.1056305).
+- [Van Loan (1978), integrals involving the matrix exponential](https://ieeexplore.ieee.org/document/1101743).
+- [Boyd et al. (2011), splitting methods for constrained convex optimization](https://web.stanford.edu/~boyd/papers/admm_distr_stats.html).

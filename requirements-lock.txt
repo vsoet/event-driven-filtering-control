@@ -1,0 +1,5 @@
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+pytest==8.4.2
+pybind11==2.13.6

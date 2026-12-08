@@ -9,3 +9,12 @@ local_data/
 scratch/
 *.aux
 *.log
+*.egg-info/
+*.pyd
+*.so
+*.dylib
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+/results/filter/*-trials.csv

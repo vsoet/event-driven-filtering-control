@@ -1,25 +1,22 @@
-# Working plan
+# Working plan and closeout
 
-1. **Setup (current):** notes, reproducible plan and a clean public repository. No results yet.
-2. **Reference engine:** two-channel Hawkes and exact linear-Gaussian discretization/filter; analytic and independent numerical tests.
-3. **Filtering study:** add explicit latent excitation uncertainty, run the paired pilot and freeze the 1,000-seed evaluation.
-4. **Control study:** solve the tractable finite-horizon reference and benchmark nominal vs intensity-aware QP MPC for both synthetic tracks.
-5. **Native port:** C++17 / Eigen / pybind11 for the verified interfaces. Add error parity, allocation checks and binding-inclusive latency audit. A no-allocation kernel is not a guarantee about the runtime or bindings.
-6. **Publish evidence:** plots, a concise LaTeX working paper with compiled PDF, and an executive GitHub Pages summary. Only claim what the artifacts establish.
+| Milestone | Evidence and scope |
+|---|---|
+| 1. Setup | Reproducible repository, model notes, protocol, and dedicated project workspace. |
+| 2. Reference engine | Two-channel exponential Hawkes thinning and exact event-to-event linear propagation in Python. Analytic Poisson and scalar limit tests, independent numerical integrations, and Kalman update tests. |
+| 3. Filtering | Finite hidden excitation and state model; 60 disjoint pilot trials, then 5,000 frozen paired trials. Exact finite mixture and marks-only mixture isolate the effect of timing. |
+| 4. Control | Finite-horizon analytic quadratic HJB check and independent constrained DP refinement; nominal and intensity-aware QP MPC on 64 paired inventory runs and 64 paired benign bench-rotor runs. Confidence intervals include zero; no advantage claimed. |
+| 5. Native port | Scoped C++17/Eigen/pybind11 Hawkes, Kalman, particle and dense QP kernels; cross-language parity, scoped Eigen allocation checks and measured latency. Python remains the reference, including orchestration for the full regime filter. |
+| 6. Publication evidence | [Six-page paper](../reports/working_paper.pdf), archived evidence and deterministic figures; [static executive summary source](../website/index.html) ready for GitHub Pages. |
 
-## Intended repository layout
+The [benchmark protocol](benchmark_protocol.md) records the preregistered comparison and metrics. The [reproduction guide](reproduction.md) gives clean commands and limitations. No trading, hardware, or hard real-time evidence is claimed.
 
-    cpp/
-      CMakeLists.txt
-      include/edfc/{hawkes,ed_ekf,ed_pf,qp_mpc}.hpp
-      src/bindings.cpp
-      tests/test_native.cpp
-    python/edfc/
-      experiments/{paired_filter_benchmark,control_regret_study,latency_audit}.py
-      plots/render_figures.py
-    configs/{frozen_filter_eval,frozen_control_eval}.json
-    docs/{mathematical_model,benchmark_protocol,roadmap}.md
-    reports/working_paper.tex
-    website/index.html
+## Repository map
 
-Unimplemented source files and unfrozen configs are deliberately not stubbed out as if ready.
+- `cpp/`: C++ kernels, bindings and native test executable.
+- `python/edfc/`: numerical references, frozen experiment runners and deterministic plotting.
+- `configs/`: filter and control inputs and seed schedules.
+- `tests/`: analytic, independent numerical, invalid-input and cross-language checks.
+- `results/`: archived summaries, complete paired trial rows, methods and standalone timing evidence.
+- `reports/`: LaTeX source, compiled paper and evidence generator.
+- `website/`: static executive site.

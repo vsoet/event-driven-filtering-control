@@ -1,0 +1,9 @@
+{
+  "total_simulation_and_both_filters_seconds_by_case": {
+    "poisson": 5.981527415999949,
+    "subcritical": 7.9223726520000355,
+    "near_critical": 33.15961811699992,
+    "fixed_excitation_mismatch": 28.32585802499989,
+    "unknown_regime": 18.535244632000058
+  }
+}

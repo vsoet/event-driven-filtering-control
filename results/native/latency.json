@@ -1,0 +1,155 @@
+{
+  "cases": 64,
+  "repeats": 5,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "native": {
+    "Eigen": "3.4.0",
+    "pybind11": "2.13.6",
+    "cpp_standard": 17
+  },
+  "cold_first_event_to_action": {
+    "python": {
+      "calls": 3,
+      "p50_us": 2891.728,
+      "p95_us": 3100.0672,
+      "p99_us": 3118.58624,
+      "max_us": 3123.216,
+      "calls_above_1ms": 3
+    },
+    "native": {
+      "calls": 3,
+      "p50_us": 364.204,
+      "p95_us": 402.22630000000004,
+      "p99_us": 405.60606,
+      "max_us": 406.451,
+      "calls_above_1ms": 0
+    }
+  },
+  "warm": {
+    "transition": {
+      "max_abs_parity_error": 3.3306690738754696e-16,
+      "python": {
+        "calls": 320,
+        "p50_us": 79.50999999999999,
+        "p95_us": 315.2659500000001,
+        "p99_us": 490.39962,
+        "max_us": 1257.499,
+        "calls_above_1ms": 2
+      },
+      "native": {
+        "calls": 320,
+        "p50_us": 1.966,
+        "p95_us": 2.5063500000000007,
+        "p99_us": 12.87538,
+        "max_us": 72.238,
+        "calls_above_1ms": 0
+      },
+      "median_speedup": 40.44252288911495
+    },
+    "arrival": {
+      "max_abs_parity_error": 8.881784197001252e-16,
+      "python": {
+        "calls": 320,
+        "p50_us": 30.0995,
+        "p95_us": 107.39215,
+        "p99_us": 193.02710000000002,
+        "max_us": 349.748,
+        "calls_above_1ms": 0
+      },
+      "native": {
+        "calls": 320,
+        "p50_us": 0.7565,
+        "p95_us": 1.1191500000000016,
+        "p99_us": 7.94427,
+        "max_us": 81.455,
+        "calls_above_1ms": 0
+      },
+      "median_speedup": 39.78783873099802
+    },
+    "kalman": {
+      "max_abs_parity_error": 8.881784197001252e-16,
+      "python": {
+        "calls": 320,
+        "p50_us": 57.956,
+        "p95_us": 128.75575,
+        "p99_us": 237.40300000000005,
+        "max_us": 381.368,
+        "calls_above_1ms": 0
+      },
+      "native": {
+        "calls": 320,
+        "p50_us": 1.9245,
+        "p95_us": 2.5192,
+        "p99_us": 11.720020000000007,
+        "max_us": 67.085,
+        "calls_above_1ms": 0
+      },
+      "median_speedup": 30.114835022083657
+    },
+    "resample": {
+      "max_abs_parity_error": 0.0,
+      "python": {
+        "calls": 320,
+        "p50_us": 9.1205,
+        "p95_us": 10.630250000000009,
+        "p99_us": 52.73818000000002,
+        "max_us": 103.395,
+        "calls_above_1ms": 0
+      },
+      "native": {
+        "calls": 320,
+        "p50_us": 1.987,
+        "p95_us": 2.2310000000000003,
+        "p99_us": 4.02082,
+        "max_us": 141.086,
+        "calls_above_1ms": 0
+      },
+      "median_speedup": 4.590085556114746
+    },
+    "qp": {
+      "max_abs_parity_error": 2.220446049250313e-16,
+      "python": {
+        "calls": 320,
+        "p50_us": 729.764,
+        "p95_us": 1537.3206000000002,
+        "p99_us": 16384.951820000002,
+        "max_us": 92365.643,
+        "calls_above_1ms": 63
+      },
+      "native": {
+        "calls": 320,
+        "p50_us": 7.481999999999999,
+        "p95_us": 35.8902,
+        "p99_us": 301.62402000000014,
+        "max_us": 3962.034,
+        "calls_above_1ms": 2
+      },
+      "median_speedup": 97.5359529537557
+    },
+    "event_to_action": {
+      "max_abs_parity_error": 3.552713678800501e-15,
+      "python": {
+        "calls": 320,
+        "p50_us": 1137.0445,
+        "p95_us": 2016.9464500000004,
+        "p99_us": 3273.6263400000007,
+        "max_us": 6473.548,
+        "calls_above_1ms": 234
+      },
+      "native": {
+        "calls": 320,
+        "p50_us": 24.859,
+        "p95_us": 95.10390000000005,
+        "p99_us": 258.5957000000001,
+        "max_us": 422.883,
+        "calls_above_1ms": 0
+      },
+      "median_speedup": 45.739752202421656
+    }
+  },
+  "scope": "2-state, scalar-input, scalar-observation, two Hawkes channels, 5-input dense QP; no deadline guarantee"
+}

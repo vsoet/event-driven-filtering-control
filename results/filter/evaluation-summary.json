@@ -1,0 +1,231 @@
+{
+  "phase": "evaluation",
+  "config_sha256": "016ce2e78e56aa92b80767502323d5e707cf8193bb8d01fbdc7367b548d1a82f",
+  "cases": {
+    "poisson": {
+      "trials": 1000,
+      "completed": 1000,
+      "failures": 0,
+      "num_events_mean": 12.429,
+      "resamples_mean": 3.273,
+      "ess_mean": 0.6315409533903726,
+      "kf_nis_mean": 0.9908491869582229,
+      "pf_nis_mean": 1.0045592071843332,
+      "correct_mode_prob_pf_mean": 1.0,
+      "correct_mode_prob_exact_mean": 1.0,
+      "correct_mode_prob_mark_only_mean": 1.0,
+      "kf_state_rmse_mean": 0.11245716430197855,
+      "kf_coverage_mean": 0.9485,
+      "pf_state_rmse_mean": 0.11365455041656351,
+      "pf_coverage_mean": 0.9389500000000001,
+      "exact_state_rmse_mean": 0.11245716430197855,
+      "exact_coverage_mean": 0.9485,
+      "mark_only_state_rmse_mean": 0.11245716430197855,
+      "mark_only_coverage_mean": 0.9485,
+      "kf_intensity_rmse_mean": 0.0,
+      "pf_intensity_rmse_mean": 4.812581195389862e-16,
+      "exact_intensity_rmse_mean": 0.0,
+      "pf_minus_kf_state_rmse": {
+        "mean": 0.001197386114584965,
+        "ci95": [
+          0.0009232458490878678,
+          0.001471526380082062
+        ]
+      },
+      "exact_minus_mark_only_state_rmse": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pf_minus_exact_state_rmse": {
+        "mean": 0.001197386114584965,
+        "ci95": [
+          0.0009232458490878678,
+          0.001471526380082062
+        ]
+      }
+    },
+    "subcritical": {
+      "trials": 1000,
+      "completed": 1000,
+      "failures": 0,
+      "num_events_mean": 19.641,
+      "resamples_mean": 5.348,
+      "ess_mean": 0.6296098618569199,
+      "kf_nis_mean": 0.9897746108843862,
+      "pf_nis_mean": 1.0071469606332901,
+      "correct_mode_prob_pf_mean": 1.0,
+      "correct_mode_prob_exact_mean": 1.0,
+      "correct_mode_prob_mark_only_mean": 1.0,
+      "kf_state_rmse_mean": 0.11271865968747344,
+      "kf_coverage_mean": 0.94975,
+      "pf_state_rmse_mean": 0.11383634505775024,
+      "pf_coverage_mean": 0.9392999999999999,
+      "exact_state_rmse_mean": 0.11271865968747344,
+      "exact_coverage_mean": 0.94975,
+      "mark_only_state_rmse_mean": 0.11271865968747344,
+      "mark_only_coverage_mean": 0.94975,
+      "kf_intensity_rmse_mean": 0.0,
+      "pf_intensity_rmse_mean": 7.932320666573276e-16,
+      "exact_intensity_rmse_mean": 0.0,
+      "pf_minus_kf_state_rmse": {
+        "mean": 0.0011176853702767977,
+        "ci95": [
+          0.0008323066452444068,
+          0.0014030640953091886
+        ]
+      },
+      "exact_minus_mark_only_state_rmse": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pf_minus_exact_state_rmse": {
+        "mean": 0.0011176853702767977,
+        "ci95": [
+          0.0008323066452444068,
+          0.0014030640953091886
+        ]
+      }
+    },
+    "near_critical": {
+      "trials": 1000,
+      "completed": 1000,
+      "failures": 0,
+      "num_events_mean": 74.072,
+      "resamples_mean": 21.005,
+      "ess_mean": 0.6239022589954022,
+      "kf_nis_mean": 0.9975314256954961,
+      "pf_nis_mean": 1.0210562001007788,
+      "correct_mode_prob_pf_mean": 1.0,
+      "correct_mode_prob_exact_mean": 1.0,
+      "correct_mode_prob_mark_only_mean": 1.0,
+      "kf_state_rmse_mean": 0.11771148855087134,
+      "kf_coverage_mean": 0.95255,
+      "pf_state_rmse_mean": 0.11947675788521221,
+      "pf_coverage_mean": 0.9418499999999999,
+      "exact_state_rmse_mean": 0.11771148855087134,
+      "exact_coverage_mean": 0.95255,
+      "mark_only_state_rmse_mean": 0.11771148855087134,
+      "mark_only_coverage_mean": 0.95255,
+      "kf_intensity_rmse_mean": 0.0,
+      "pf_intensity_rmse_mean": 3.565608544882316e-15,
+      "exact_intensity_rmse_mean": 0.0,
+      "pf_minus_kf_state_rmse": {
+        "mean": 0.00176526933434088,
+        "ci95": [
+          0.0014419103768427487,
+          0.002088628291839011
+        ]
+      },
+      "exact_minus_mark_only_state_rmse": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pf_minus_exact_state_rmse": {
+        "mean": 0.00176526933434088,
+        "ci95": [
+          0.0014419103768427487,
+          0.002088628291839011
+        ]
+      }
+    },
+    "fixed_excitation_mismatch": {
+      "trials": 1000,
+      "completed": 1000,
+      "failures": 0,
+      "num_events_mean": 71.637,
+      "resamples_mean": 20.297,
+      "ess_mean": 0.6229644193441164,
+      "kf_nis_mean": 1.0050943730597253,
+      "pf_nis_mean": 1.02587140501138,
+      "correct_mode_prob_pf_mean": 1.0,
+      "correct_mode_prob_exact_mean": 1.0,
+      "correct_mode_prob_mark_only_mean": 1.0,
+      "kf_state_rmse_mean": 0.1181185359089444,
+      "kf_coverage_mean": 0.9498,
+      "pf_state_rmse_mean": 0.1198171754681573,
+      "pf_coverage_mean": 0.9401499999999999,
+      "exact_state_rmse_mean": 0.1181185359089444,
+      "exact_coverage_mean": 0.9498,
+      "mark_only_state_rmse_mean": 0.1181185359089444,
+      "mark_only_coverage_mean": 0.9498,
+      "kf_intensity_rmse_mean": 2.443207225393738,
+      "pf_intensity_rmse_mean": 2.4432072253937385,
+      "exact_intensity_rmse_mean": 2.443207225393738,
+      "pf_minus_kf_state_rmse": {
+        "mean": 0.0016986395592128779,
+        "ci95": [
+          0.0013736468087359485,
+          0.0020236323096898073
+        ]
+      },
+      "exact_minus_mark_only_state_rmse": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "pf_minus_exact_state_rmse": {
+        "mean": 0.0016986395592128779,
+        "ci95": [
+          0.0013736468087359485,
+          0.0020236323096898073
+        ]
+      }
+    },
+    "unknown_regime": {
+      "trials": 1000,
+      "completed": 1000,
+      "failures": 0,
+      "num_events_mean": 42.034,
+      "resamples_mean": 12.605,
+      "ess_mean": 0.6108330855305066,
+      "kf_nis_mean": 2.612216301775661,
+      "pf_nis_mean": 1.0271659252272014,
+      "correct_mode_prob_pf_mean": 0.9938918870879226,
+      "correct_mode_prob_exact_mean": 0.9998863029907138,
+      "correct_mode_prob_mark_only_mean": 0.9848037138985583,
+      "kf_state_rmse_mean": 0.24263090817317526,
+      "kf_coverage_mean": 0.65775,
+      "pf_state_rmse_mean": 0.12117393624534836,
+      "pf_coverage_mean": 0.9363999999999999,
+      "exact_state_rmse_mean": 0.1186807239341197,
+      "exact_coverage_mean": 0.9498499999999999,
+      "mark_only_state_rmse_mean": 0.12052074658555102,
+      "mark_only_coverage_mean": 0.9497499999999999,
+      "kf_intensity_rmse_mean": 0.8412810456618319,
+      "pf_intensity_rmse_mean": 0.11937843863717353,
+      "exact_intensity_rmse_mean": 0.11504188010773032,
+      "pf_minus_kf_state_rmse": {
+        "mean": -0.12145697192782691,
+        "ci95": [
+          -0.13013058386095924,
+          -0.11278335999469458
+        ]
+      },
+      "exact_minus_mark_only_state_rmse": {
+        "mean": -0.0018400226514313385,
+        "ci95": [
+          -0.0023641726754741535,
+          -0.0013158726273885233
+        ]
+      },
+      "pf_minus_exact_state_rmse": {
+        "mean": 0.002493212311228666,
+        "ci95": [
+          0.0016841395609036112,
+          0.0033022850615537207
+        ]
+      }
+    }
+  }
+}
