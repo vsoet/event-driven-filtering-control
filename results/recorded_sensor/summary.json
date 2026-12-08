@@ -1,0 +1,230 @@
+{
+  "dataset": "ETH EuRoC MAV V1_01_easy",
+  "upstream": "https://projects.asl.ethz.ch/datasets/euroc-mav/",
+  "pinned_archive": "https://huggingface.co/datasets/pepijn223/euroc-mirror/resolve/d05bd6a/V1_01_easy.zip",
+  "input_sha256": {
+    "mav0/imu0/data.csv": "4cef78a5cf7c8ee52016a160de4b50184da2a216d615feb7ebbbb3bc99efa89e",
+    "mav0/imu0/sensor.yaml": "91e6c408416f549f87e7405830b83849cca10521f3d3fc8bb3de862c2bc882d0",
+    "mav0/vicon0/data.csv": "3fddf9d1a7b5d1d84a28dd4bb9e90d15218168dd8a88ed7bbf55882552a8a390",
+    "mav0/vicon0/sensor.yaml": "b2b472ee698baff6e74730dcf1e14d8130da94d9459899d25bb395104dbd43b5"
+  },
+  "config_sha256": "4c7292fb0c6fc76956aed7a8a00be1689f75a7962911d2b5471e884ee7a43d75",
+  "gyro_noise_density": 0.00016968,
+  "fixed_extrinsics_checks": {
+    "imu_extrinsic_rounding_defect": 0.0,
+    "vicon_extrinsic_rounding_defect": 1.3919891888252207e-05
+  },
+  "scope": "recorded gyroscope and Vicon values; simulated packet admission; same-tracker held-out scoring",
+  "backend": "edfc_native.discretize2 + edfc_native.kf_step2 per local axis; compared against edfc.linear",
+  "native_build": {
+    "Eigen": "3.4.0",
+    "pybind11": "2.13.6",
+    "cpp_standard": 17
+  },
+  "windows": [
+    {
+      "role": "pilot",
+      "offset_s": 10,
+      "schedule_seed": 81331,
+      "duration_s": 60,
+      "imu_samples": 12000,
+      "imu_median_hz": 200.00256003276843,
+      "pose_candidates": 1199,
+      "withheld_scores": 4800,
+      "methods": {
+        "adaptive": {
+          "overall": {
+            "rmse_deg": 0.5171064376891104,
+            "p95_deg": 0.9022413338527453,
+            "max_deg": 1.8987168150956415,
+            "n": 4800
+          },
+          "high_rate": {
+            "rmse_deg": 0.5290198575751716,
+            "p95_deg": 0.9363712135846978,
+            "max_deg": 1.8784408247828923,
+            "n": 2590
+          },
+          "low_rate": {
+            "rmse_deg": 0.5027854182648952,
+            "p95_deg": 0.8761303474918815,
+            "max_deg": 1.8987168150956415,
+            "n": 2210
+          },
+          "schedule": {
+            "pose_packets_excluding_initialization": 353,
+            "average_pose_packets_hz": 5.883333333333334,
+            "median_gap_s": 0.09991270399999999,
+            "p95_gap_s": 0.4936372479999997,
+            "max_gap_s": 2.150036736,
+            "fraction_gaps_under_100ms": 0.5282485875706214,
+            "fraction_packets_above_gyro_threshold": 0.6543909348441926
+          }
+        },
+        "periodic_equal_count": {
+          "overall": {
+            "rmse_deg": 0.5298909319364881,
+            "p95_deg": 0.9334407394119776,
+            "max_deg": 2.1241826767816,
+            "n": 4800
+          },
+          "high_rate": {
+            "rmse_deg": 0.5570969679667789,
+            "p95_deg": 0.9613702253984899,
+            "max_deg": 1.788563113322098,
+            "n": 2590
+          },
+          "low_rate": {
+            "rmse_deg": 0.4961117624430215,
+            "p95_deg": 0.8853186565493436,
+            "max_deg": 2.1241826767816,
+            "n": 2210
+          },
+          "schedule": {
+            "pose_packets_excluding_initialization": 353,
+            "average_pose_packets_hz": 5.883333333333334,
+            "median_gap_s": 0.160017152,
+            "p95_gap_s": 0.2101047552,
+            "max_gap_s": 0.220180992,
+            "fraction_gaps_under_100ms": 0.002824858757062147,
+            "fraction_packets_above_gyro_threshold": 0.5439093484419264
+          }
+        },
+        "gyro_only": {
+          "overall": {
+            "rmse_deg": 71.97839881100572,
+            "p95_deg": 114.59322934417372,
+            "max_deg": 124.81815456205133,
+            "n": 4800
+          },
+          "high_rate": {
+            "rmse_deg": 69.33260557950568,
+            "p95_deg": 114.83472811716886,
+            "max_deg": 124.54837744919844,
+            "n": 2590
+          },
+          "low_rate": {
+            "rmse_deg": 74.96036687082614,
+            "p95_deg": 113.4373070401808,
+            "max_deg": 124.81815456205133,
+            "n": 2210
+          }
+        }
+      },
+      "parity": {
+        "adaptive": {
+          "max_posterior_attitude_difference_rad": 1.869038764294784e-16,
+          "max_bias_component_difference_rad_s": 4.5102810375396984e-17,
+          "max_final_covariance_component_difference": 1.6940658945086007e-21
+        },
+        "periodic_equal_count": {
+          "max_posterior_attitude_difference_rad": 2.4637730666921155e-16,
+          "max_bias_component_difference_rad_s": 4.163336342344337e-17,
+          "max_final_covariance_component_difference": 8.470329472543003e-22
+        }
+      }
+    },
+    {
+      "role": "heldout",
+      "offset_s": 75,
+      "schedule_seed": 99731,
+      "duration_s": 60,
+      "imu_samples": 12000,
+      "imu_median_hz": 200.00256003276843,
+      "pose_candidates": 1199,
+      "withheld_scores": 4800,
+      "methods": {
+        "adaptive": {
+          "overall": {
+            "rmse_deg": 0.484838671984168,
+            "p95_deg": 0.8390582635332814,
+            "max_deg": 2.895581030605338,
+            "n": 4800
+          },
+          "high_rate": {
+            "rmse_deg": 0.48727366211645473,
+            "p95_deg": 0.8527580722384144,
+            "max_deg": 2.895581030605338,
+            "n": 2424
+          },
+          "low_rate": {
+            "rmse_deg": 0.482341822811133,
+            "p95_deg": 0.8311681001283301,
+            "max_deg": 2.6985254237219514,
+            "n": 2376
+          },
+          "schedule": {
+            "pose_packets_excluding_initialization": 365,
+            "average_pose_packets_hz": 6.083333333333333,
+            "median_gap_s": 0.089947904,
+            "p95_gap_s": 0.482560896,
+            "max_gap_s": 2.110191104,
+            "fraction_gaps_under_100ms": 0.5628415300546448,
+            "fraction_packets_above_gyro_threshold": 0.6465753424657534
+          }
+        },
+        "periodic_equal_count": {
+          "overall": {
+            "rmse_deg": 0.44410320206566306,
+            "p95_deg": 0.7861066414449072,
+            "max_deg": 1.694015408639123,
+            "n": 4800
+          },
+          "high_rate": {
+            "rmse_deg": 0.4734276227398545,
+            "p95_deg": 0.8390327585685563,
+            "max_deg": 1.694015408639123,
+            "n": 2424
+          },
+          "low_rate": {
+            "rmse_deg": 0.4120413054918444,
+            "p95_deg": 0.7323893404068069,
+            "max_deg": 1.3971860274514993,
+            "n": 2376
+          },
+          "schedule": {
+            "pose_packets_excluding_initialization": 365,
+            "average_pose_packets_hz": 6.083333333333333,
+            "median_gap_s": 0.15988633600000002,
+            "p95_gap_s": 0.2099984,
+            "max_gap_s": 0.220182528,
+            "fraction_gaps_under_100ms": 0.00273224043715847,
+            "fraction_packets_above_gyro_threshold": 0.5123287671232877
+          }
+        },
+        "gyro_only": {
+          "overall": {
+            "rmse_deg": 111.34421051683167,
+            "p95_deg": 170.9314013947135,
+            "max_deg": 179.9785238598961,
+            "n": 4800
+          },
+          "high_rate": {
+            "rmse_deg": 118.69649859419047,
+            "p95_deg": 173.85444644433133,
+            "max_deg": 179.95943690968977,
+            "n": 2424
+          },
+          "low_rate": {
+            "rmse_deg": 103.30556354583433,
+            "p95_deg": 159.93077424821638,
+            "max_deg": 179.9785238598961,
+            "n": 2376
+          }
+        }
+      },
+      "parity": {
+        "adaptive": {
+          "max_posterior_attitude_difference_rad": 1.9878319203500095e-16,
+          "max_bias_component_difference_rad_s": 4.163336342344337e-17,
+          "max_final_covariance_component_difference": 2.6469779601696886e-23
+        },
+        "periodic_equal_count": {
+          "max_posterior_attitude_difference_rad": 3.3553999326165327e-16,
+          "max_bias_component_difference_rad_s": 4.163336342344337e-17,
+          "max_final_covariance_component_difference": 0.0
+        }
+      }
+    }
+  ]
+}

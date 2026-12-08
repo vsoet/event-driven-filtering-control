@@ -1,0 +1,249 @@
+{
+  "balanced_mandatory_unwind": {
+    "event_particle": {
+      "attempts_denied": 0,
+      "cancelled_at_stale_start": 4,
+      "crossing_plus_fees_usd_filled": 8.75899999999959,
+      "filled": 116,
+      "holding_clock_steps": 177,
+      "inventory_penalized_cost_usd": 8.657499999999537,
+      "inventory_penalty_usd_filled": 0.08850000000000005,
+      "mid_move_cost_usd_filled": -0.19000000000005457,
+      "scheduled_episodes": 120,
+      "shares_crossed": 116,
+      "unfilled_by_deadline": 0
+    },
+    "fixed_clock_kalman": {
+      "attempts_denied": 0,
+      "cancelled_at_stale_start": 4,
+      "crossing_plus_fees_usd_filled": 8.763999999999813,
+      "filled": 116,
+      "holding_clock_steps": 178,
+      "inventory_penalized_cost_usd": 8.667999999999756,
+      "inventory_penalty_usd_filled": 0.08900000000000005,
+      "mid_move_cost_usd_filled": -0.18500000000005912,
+      "scheduled_episodes": 120,
+      "shares_crossed": 116,
+      "unfilled_by_deadline": 0
+    },
+    "immediate": {
+      "attempts_denied": 0,
+      "cancelled_at_stale_start": 4,
+      "crossing_plus_fees_usd_filled": 9.878999999999477,
+      "filled": 116,
+      "holding_clock_steps": 0,
+      "inventory_penalized_cost_usd": 10.028999999999455,
+      "inventory_penalty_usd_filled": 0.0,
+      "mid_move_cost_usd_filled": 0.14999999999997726,
+      "scheduled_episodes": 120,
+      "shares_crossed": 116,
+      "unfilled_by_deadline": 0
+    },
+    "persistence": {
+      "attempts_denied": 0,
+      "cancelled_at_stale_start": 4,
+      "crossing_plus_fees_usd_filled": 9.878999999999477,
+      "filled": 116,
+      "holding_clock_steps": 0,
+      "inventory_penalized_cost_usd": 10.028999999999455,
+      "inventory_penalty_usd_filled": 0.0,
+      "mid_move_cost_usd_filled": 0.14999999999997726,
+      "scheduled_episodes": 120,
+      "shares_crossed": 116,
+      "unfilled_by_deadline": 0
+    },
+    "reference": {
+      "attempts_denied": 0,
+      "cancelled_at_stale_start": 4,
+      "crossing_plus_fees_usd_filled": 8.803999999999663,
+      "filled": 116,
+      "holding_clock_steps": 177,
+      "inventory_penalized_cost_usd": 8.767499999999664,
+      "inventory_penalty_usd_filled": 0.08850000000000005,
+      "mid_move_cost_usd_filled": -0.125,
+      "scheduled_episodes": 120,
+      "shares_crossed": 116,
+      "unfilled_by_deadline": 0
+    }
+  },
+  "config": {
+    "archive_sha256": "46419dd0d6106be5fcf43600ccd08b2baa5d4cfb76284f1c58773537a3adac50",
+    "block_bootstrap_draws": 2000,
+    "block_seconds": 60,
+    "clock_seconds": 1,
+    "commission_per_share_usd": 0.003,
+    "end_seconds": 41400,
+    "extra_slippage_per_share_usd": 0.001,
+    "fit_rates_until_seconds": 35100,
+    "fit_readout_until_seconds": 37800,
+    "forecast_seconds": 1,
+    "inventory_cap_shares": 1,
+    "inventory_penalty_usd_per_share2_second": 0.0005,
+    "max_snapshot_age_seconds": 2,
+    "particles": 64,
+    "research_execution_latency_seconds": 0.05,
+    "ridge_alpha": 10.0,
+    "seed": 20261208,
+    "session_date": "2012-06-21",
+    "start_seconds": 34200,
+    "ticker": "AAPL",
+    "unwind_deadline_seconds": 8,
+    "unwind_spacing_seconds": 30,
+    "url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_AAPL_2012-06-21_5.zip"
+  },
+  "event_minus_clock_mae_paired_blocks_price_then_spread": {
+    "blocks": 60,
+    "conditional_percentile_95": [
+      [
+        -0.05267007499363113,
+        -0.008667076549498994
+      ],
+      [
+        -0.030492933843901983,
+        0.010648405213638204
+      ]
+    ],
+    "paired_delta": [
+      -0.041433492659186215,
+      0.0010983258179740267
+    ]
+  },
+  "fit": {
+    "activity_trade_count": 1229,
+    "expected_branching_radius": 0.3,
+    "hawkes_baseline_buy_sell_per_second": [
+      [
+        0.21512499999999998,
+        0.14508333333333334
+      ],
+      [
+        0.9823333333333334,
+        0.6543333333333332
+      ]
+    ],
+    "last_readout_label_second": 37799,
+    "readout_fit_rows": 2592
+  },
+  "particle": {
+    "backend": "native",
+    "build": {
+      "Eigen": "3.4.0",
+      "cpp_standard": 17,
+      "pybind11": "2.13.6"
+    },
+    "clock_mark_ess_median": 6.832132531616518,
+    "clock_mark_ess_p05": 1.7347294747212982,
+    "n": 64,
+    "resamples": 7385,
+    "step_counts": {
+      "arrival": 6905,
+      "mark": 13864,
+      "native_resample": 7385,
+      "silent": 268
+    }
+  },
+  "scope": [
+    "one sample session and symbol; no across-day claim",
+    "latency and commission are synthetic, displayed NBBO not claimed (NASDAQ book only)",
+    "no order-placement effect, passive queues, adverse selection estimate, or profit claim"
+  ],
+  "scored": {
+    "event_particle": {
+      "model_control": {
+        "closing_cash_usd_synthetic": 0.0,
+        "denied_orders": 0,
+        "final_inventory": 0,
+        "gross_crossing_commission_slippage_usd": 0.0,
+        "inventory_penalized_cost_usd": 0.0,
+        "inventory_penalty_usd": 0.0,
+        "max_abs_inventory_shares": 0,
+        "shares_crossed_including_liquidation": 0
+      },
+      "price_mae_ticks": 1.8467495258638886,
+      "price_rmse_ticks": 3.4126425823967628,
+      "spread_mae_ticks": 2.961315820888456,
+      "spread_rmse_ticks": 4.110449943605599
+    },
+    "fixed_clock_kalman": {
+      "model_control": {
+        "closing_cash_usd_synthetic": 0.0,
+        "denied_orders": 0,
+        "final_inventory": 0,
+        "gross_crossing_commission_slippage_usd": 0.0,
+        "inventory_penalized_cost_usd": 0.0,
+        "inventory_penalty_usd": 0.0,
+        "max_abs_inventory_shares": 0,
+        "shares_crossed_including_liquidation": 0
+      },
+      "price_mae_ticks": 1.888183018523075,
+      "price_rmse_ticks": 3.413131888708855,
+      "spread_mae_ticks": 2.9602174950704816,
+      "spread_rmse_ticks": 4.110048674159031
+    },
+    "persistence": {
+      "model_control": {
+        "closing_cash_usd_synthetic": 0.0,
+        "denied_orders": 0,
+        "final_inventory": 0,
+        "gross_crossing_commission_slippage_usd": 0.0,
+        "inventory_penalized_cost_usd": 0.0,
+        "inventory_penalty_usd": 0.0,
+        "max_abs_inventory_shares": 0,
+        "shares_crossed_including_liquidation": 0
+      },
+      "price_mae_ticks": 1.7780996523754344,
+      "price_rmse_ticks": 3.4210174467253944,
+      "spread_mae_ticks": 2.5324449594438008,
+      "spread_rmse_ticks": 4.424072985888995
+    },
+    "reference": {
+      "model_control": {
+        "closing_cash_usd_synthetic": 0.0,
+        "denied_orders": 0,
+        "final_inventory": 0,
+        "gross_crossing_commission_slippage_usd": 0.0,
+        "inventory_penalized_cost_usd": 0.0,
+        "inventory_penalty_usd": 0.0,
+        "max_abs_inventory_shares": 0,
+        "shares_crossed_including_liquidation": 0
+      },
+      "price_mae_ticks": 1.8452943949274436,
+      "price_rmse_ticks": 3.412436868768606,
+      "spread_mae_ticks": 2.944624761360405,
+      "spread_rmse_ticks": 4.100489774936831
+    }
+  },
+  "source": {
+    "aggressor_sign": "negative of resting order side",
+    "aligned_archive_rows": 301587,
+    "archive_sha256": "46419dd0d6106be5fcf43600ccd08b2baa5d4cfb76284f1c58773537a3adac50",
+    "archive_url": "https://php.lobsterdata.com/info/sample/LOBSTER_SampleFile_AAPL_2012-06-21_5.zip",
+    "duplicate_timestamp_rows_in_window": 4685,
+    "effective_date_NASDAQ_ET": "2012-06-21",
+    "member_sha256": {
+      "AAPL_2012-06-21_34200000_57600000_message_5.csv": "8ca6fcbbf439c973d8ef74cb096a3aa340f66db816feea3ef09dcb7522bb625d",
+      "AAPL_2012-06-21_34200000_57600000_orderbook_5.csv": "9a93bc2d754b5f7e02dd44cb112a19f86534212875e3b85b38ff99f6620b1f66"
+    },
+    "selected_event_counts": {
+      "1": 51038,
+      "2": 640,
+      "3": 43965,
+      "4": 6905,
+      "5": 3864
+    },
+    "selected_rows": 106412,
+    "symbol": "AAPL",
+    "visible_trade_type": 4
+  },
+  "test": {
+    "clock_rows": 3600,
+    "first_origin_second": 37800,
+    "last_target_second": 41400,
+    "median_book_snapshot_age_ms": 254.1697635,
+    "p95_book_snapshot_age_ms": 1181.5318158499997,
+    "paired_scored_rows": 3452,
+    "stale_origin_count": 86,
+    "stale_target_count": 86,
+    "unscored_pairs": 148
+  }
+}

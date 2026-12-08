@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore how Hawkes bursts affect event-driven filtering and constrained control in a deterministic browser simulation.">
+<title>Hawkes Burst Playground | Event-Driven Filtering &amp; Control</title>
+<link rel="stylesheet" href="styles.css"><script src="engine.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header>
+<div class="shell">
+<nav aria-label="Project navigation"><a href="../">← Project overview</a><a href="https://github.com/vsoet/event-driven-filtering-control">Source &amp; methods</a></nav>
+<p class="eyebrow">Interactive lab / simulated data</p>
+<h1>What happens between ticks?</h1>
+<p class="lead">One bursty event stream, two estimates and two decisions. Turn up excitation, tighten a bound, and replay the same 12-second experiment.</p>
+</div>
+</header>
+<main class="shell">
+<section class="settings" aria-labelledby="controls-title">
+<div class="settings-head"><h2 id="controls-title">Choose an experiment</h2><p id="mode-note"></p></div>
+<div class="controls">
+<label for="track">Application<select id="track"><option value="finance">Order-book toxicity</option><option value="rotor">Rotor disturbance burst</option></select></label>
+<label for="exc">Excitation ratio <span class="number" id="exc-value"></span><input id="exc" type="range" min=".05" max=".87" step=".01" value=".68"></label>
+<label for="bound"><span id="bound-label">Inventory cap</span> <span class="number" id="bound-value"></span><input id="bound" type="range" min=".30" max="1.60" step=".05" value=".80"></label>
+</div>
+<div class="tools"><button id="play" type="button">Play replay</button><button id="seed" type="button" class="secondary">New seed</button><button id="reset" type="button" class="secondary">Reset</button><span class="readout" id="seed-label"></span></div>
+<div class="scrub"><label for="time">Replay position</label><input id="time" type="range" min="0" max="48" step="1" value="48"><output id="time-value" for="time"></output></div>
+<p id="run-status" class="visually-hidden" role="status"></p>
+</section>
+<div class="cards" aria-label="Full episode summary">
+<div><span class="eyebrow">Events</span><strong id="events">—</strong><span>Same tape for both policies</span></div>
+<div><span class="eyebrow">Estimator RMSE</span><strong id="rmse">—</strong><span>Kalman / particle</span></div>
+<div><span class="eyebrow">Episode cost score</span><strong id="cost">—</strong><span>Nominal / intensity-aware (lower is better)</span></div>
+</div>
+<div class="views">
+<figure><figcaption><span>01 / Clock</span><strong>Events and intensity</strong></figcaption><svg role="img" aria-label="Simulated Hawkes intensity and marked event ticks" id="clock-chart" viewBox="0 0 620 215"></svg><p>The estimated rate conditions on observed events. Tick marks use the irregular simulation timestamps.</p></figure>
+<figure><figcaption><span>02 / Estimation</span><strong>Recover the hidden signal</strong></figcaption><svg role="img" aria-label="Latent truth, Kalman estimate, and particle estimate" id="filter-chart" viewBox="0 0 620 215"></svg><p>A single-mode Kalman filter uses the observed marks; the joint particle filter also uses the timing and the gaps.</p></figure>
+<figure><figcaption><span>03 / Decision</span><strong id="state-title">Inventory</strong></figcaption><svg role="img" aria-label="Nominal and intensity-aware state trajectories with constraints" id="state-chart" viewBox="0 0 620 215"></svg><p id="state-note"></p></figure>
+<figure><figcaption><span>04 / Action</span><strong id="action-title">Execution rate</strong></figcaption><svg role="img" aria-label="Nominal and intensity-aware control input time series" id="action-chart" viewBox="0 0 620 215"></svg><p>Both receding-horizon policies use the same state costs, feasible actions, and exogenous event tape; only the intensity forecast differs.</p></figure>
+</div>
+<details><summary>What this demo does and does not reproduce</summary>
+<p>The browser runs a scalar teaching model, not the paper's multivariate C++ benchmark, an exchange order-book replay or a physical experiment. The Hawkes simulator uses exact thinning, and the particle filter estimates a fixed latent excitation mode and a scalar state from irregular marks. The action comparisons use a nine-step grid dynamic program as the receding-horizon optimizer; their simulated state is fully observed to isolate the forecast decision. They do not use filtered state feedback.</p>
+<p>The plot in the rotor track is a damped scalar rotor state with stylized pulses; it does not model hardware or communications. The inventory track uses a signed synthetic cost, not fills, spreads, or P&amp;L. A single seed can favor either method. See the <a href="../">project overview</a> for paired benchmarks and uncertainty.</p>
+</details>
+<noscript><p>Enable JavaScript to run this browser-only simulation. The <a href="../">project overview</a> has static plots and the paper.</p></noscript>
+<footer>Research demonstration · no market feed, hardware control, or third-party data is used by this page.</footer>
+</main>
+</body>
+</html>

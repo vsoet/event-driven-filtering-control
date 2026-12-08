@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "base_model": "configs/frozen_control_eval.json",
+  "scope": "Synthetic execution inventory and benign bench rotor",
+  "seed_start": {
+    "calm": 52001,
+    "clustered": 54001
+  },
+  "pilot_seed_start": {
+    "calm": 50001,
+    "clustered": 50011
+  },
+  "trials_per_regime_track": 1000,
+  "pilot_trials_per_regime_track": 4,
+  "num_bootstrap": 2000,
+  "rho_calm": 0.25,
+  "rho_clustered": 0.85,
+  "switch_decisions": [
+    8,
+    10,
+    12,
+    14
+  ],
+  "prior_no_switch": 0.5,
+  "upper_cvar_fraction": 0.01,
+  "analysis": {
+    "primary": "aware-minus-nominal path loss; paired two-sided t and 95% unadjusted CI",
+    "tail": "mean of exactly 10 largest losses per 1,000-trial sample; paired percentile bootstrap interval of difference",
+    "peak_to_trough": "Maximum high-water-mark drop in finance marked equity, excluding risk penalties; rotor maximum high-water-mark drop of negative absolute angle on the control grid.",
+    "publication_rule": "Report all regimes and do not target a preselected significance finding."
+  },
+  "surface": {
+    "inventory_grid": [
+      -1.2,
+      -0.9,
+      -0.6,
+      -0.3,
+      0.0,
+      0.3,
+      0.6,
+      0.9,
+      1.2
+    ],
+    "toxicity_multipliers": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "time_remaining": 2.0,
+    "reference_state_grid": 481,
+    "reference_action_grid": 241,
+    "signal_slices": [
+      -1.0,
+      0.0,
+      1.0
+    ],
+    "signal_inventory_loading": 0.25
+  }
+}

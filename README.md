@@ -18,3 +18,9 @@ Can when observations arrive improve estimation and decisions? This project test
 - [Executive summary source](website/index.html) and deterministic SVG figures.
 
 The size of the filter improvement depends on the two synthetic mode hypotheses, changes in the conditional jump model, and use of timestamps; it should not be attributed to timestamps alone. No live order routing, trading-performance claims, hardware deployment, or general deadline guarantees.
+
+## Extended evidence
+
+[Recorded replays, 4,000 paired stress episodes and pure C++ scaling](https://vsoet.github.io/event-driven-filtering-control/flagship/) · [Interactive Hawkes playground](https://vsoet.github.io/event-driven-filtering-control/playground/) · [Reproduce the flagship extensions](docs/flagship.md)
+
+These are separate from the frozen baseline above: a recorded AAPL session and two EuRoC windows, a hidden-excitation stress comparison with paired mean and tail risk, and a preallocated native timing audit.

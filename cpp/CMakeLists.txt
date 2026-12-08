@@ -29,3 +29,13 @@ enable_testing()
 add_executable(test_native tests/test_native.cpp)
 target_link_libraries(test_native PRIVATE edfc_kernels)
 add_test(NAME edfc_cpp_kernels COMMAND test_native)
+
+# Optional standalone hot-loop and identical per-event pybind11 dispatch.
+option(EDFC_BUILD_HOTLOOP "Build the native hot-loop audit tools" ON)
+if(EDFC_BUILD_HOTLOOP)
+  add_executable(edfc_hotloop_audit tools/hotloop_audit.cpp)
+  target_link_libraries(edfc_hotloop_audit PRIVATE edfc_kernels)
+  pybind11_add_module(edfc_hotloop NO_EXTRAS tools/hotloop_bindings.cpp)
+  target_link_libraries(edfc_hotloop PRIVATE edfc_kernels)
+  add_test(NAME edfc_hotloop_smoke COMMAND edfc_hotloop_audit 100)
+endif()

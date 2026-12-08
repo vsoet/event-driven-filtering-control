@@ -1,0 +1,29 @@
+{
+  "dataset": "ETH EuRoC MAV V1_01_easy",
+  "upstream": "https://projects.asl.ethz.ch/datasets/euroc-mav/",
+  "pinned_source": "https://huggingface.co/datasets/pepijn223/euroc-mirror/resolve/d05bd6a/V1_01_easy.zip",
+  "input_sha256": {
+    "mav0/imu0/data.csv": "4cef78a5cf7c8ee52016a160de4b50184da2a216d615feb7ebbbb3bc99efa89e",
+    "mav0/imu0/sensor.yaml": "91e6c408416f549f87e7405830b83849cca10521f3d3fc8bb3de862c2bc882d0",
+    "mav0/vicon0/data.csv": "3fddf9d1a7b5d1d84a28dd4bb9e90d15218168dd8a88ed7bbf55882552a8a390",
+    "mav0/vicon0/sensor.yaml": "b2b472ee698baff6e74730dcf1e14d8130da94d9459899d25bb395104dbd43b5"
+  },
+  "duration_s": 60,
+  "windows": [{"role": "pilot", "offset_s": 10, "seed": 81331}, {"role": "heldout", "offset_s": 75, "seed": 99731}],
+  "candidate_group": 5,
+  "candidate_offsets": [0, 1, 2],
+  "admission": {
+    "base_rate_hz": 1.4,
+    "gyro_threshold_rad_s": 0.24,
+    "gyro_ramp_rad_s": 0.40,
+    "gyro_boost_hz": 7.0,
+    "burst_amplitude_hz": 3.0,
+    "burst_decay_hz": 4.0
+  },
+  "orientation_std_deg": 0.5,
+  "bias_walk_rad_s_sqrt_hz": 0.0002,
+  "initial_attitude_std_deg": 0.5,
+  "initial_bias_std_rad_s": 0.05,
+  "native_parity_tolerance": 1e-10,
+  "fixed_gap_reset_interval_s": null
+}

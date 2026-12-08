@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Recorded AAPL and EuRoC replay, paired Hawkes stress control, and allocation-guarded native timing.">
+<title>Recorded Replay &amp; Stress Tests | Event-Driven Filtering</title>
+<style>
+:root{--ink:#18354e;--muted:#425c72;--line:#d5e1ea;--wash:#f5f8fb;--green:#166557;--warm:#835a21}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+header{background:#152f47;color:white;padding:1.35rem max(1rem,calc((100vw - 67rem)/2)) 2.6rem;border-bottom:4px solid #78b6a7}
+header p{color:#dfeaf4}header a{color:#e3f0ff}h1{font-size:clamp(2.3rem,6vw,4.65rem);line-height:1.04;letter-spacing:-.05em;max-width:20ch;margin:.3em 0}
+main{width:min(67rem,calc(100% - 2rem));margin:auto}
+.tag{color:var(--green);text-transform:uppercase;letter-spacing:.11em;font-size:.76rem;font-weight:750}header .tag{color:#afdfd4}
+p{max-width:76ch}h2{font-size:clamp(1.6rem,4vw,2.65rem);line-height:1.14;letter-spacing:-.026em;margin:.36em 0}h3{font-size:1.16rem;margin:1rem 0 .35rem}
+a{color:#15588b;text-underline-offset:.22em}a:focus-visible,.scroll:focus-visible{outline:3px solid #ab5209;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:.55rem 1rem}.jump{margin:1rem 0}.group{margin-top:2rem;scroll-margin-top:1rem}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.cards>div,figure,.scroll{background:white;border:1px solid var(--line);border-radius:.5rem}
+.cards>div{padding:.76rem}.cards strong{display:block;font-size:clamp(1.25rem,3.2vw,2.35rem);line-height:1.12;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.cards small{color:var(--muted)}
+.note,.warn{background:white;padding:.65rem .8rem;border-left:3px solid var(--green)}.warn{border-left-color:var(--warm)}
+.scroll{overflow:auto;margin:.75rem 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:.48rem .6rem;font-weight:700;white-space:normal}th,td{border-top:1px solid var(--line);padding:.44rem .55rem;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}thead{background:#e9f1f8}
+figure{margin:.75rem 0;padding:.72rem}figure img{width:100%;height:auto;display:block}figcaption,footer{color:var(--muted);font-size:.87rem}footer{margin:2rem 0;padding-top:1.05rem;border-top:1px solid var(--line)}
+@media(max-width:650px){.cards{grid-template-columns:1fr}}
+</style></head><body>
+<header><nav aria-label="Project"><a href="../">← Project overview</a><a href="../playground/">Interactive playground</a><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/docs/flagship.md">Methods &amp; reproduction</a></nav>
+<p class="tag">Event-driven filtering / Extended evidence</p>
+<h1>From recorded events to constrained decisions</h1>
+<p>Real timestamp replays, 4,000 paired synthetic control episodes, and a native timing audit. The results show where event awareness helps and where it trades one risk for another.</p>
+</header><main>
+<nav class="jump" aria-label="Sections"><a href="#recorded">Recorded data</a><a href="#stress">Paired stress tests</a><a href="#boundary">HJB boundary comparison</a><a href="#native">Native scaling</a></nav>
+<div class="cards" aria-label="Headline results">
+<div><span class="tag">Market / price MAE</span><strong>@PRICE_CARD@</strong><small>Native event PF vs fixed-clock Kalman, ticks; persistence was better than both.</small></div>
+<div><span class="tag">Sensors / held-out RMSE</span><strong>@SENSOR_CARD@</strong><small>Equal-count periodic to adaptive, degrees; adaptive packet selection lost accuracy.</small></div>
+<div><span class="tag">Compute / pure C++</span><strong>@NATIVE_CARD@</strong><small>Median range across the nine audited configurations, not a deadline guarantee.</small></div>
+</div>
+<section class="group" id="recorded"><p class="tag">01 · Recorded-data validation</p><h2>Real timestamps; carefully limited conclusions</h2>
+<h3>Finance: AAPL limit-order book and trades</h3>
+<p>The <a href="https://php.lobsterdata.com/info/DataSamples.php">LOBSTER public AAPL sample</a> provided synchronized market messages and top-of-book states for one session. The native event-driven particle estimate used visible-trade arrivals; a fixed-clock Kalman estimate and last available quote were comparison baselines.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Recorded market scores"><table><caption>@MARKET_COUNT@ common held-out, one-second forecasts. Lower mean absolute error is better.</caption><thead><tr><th scope="col">Method</th><th scope="col">Mid-price MAE (ticks)</th><th scope="col">Spread MAE (ticks)</th><th scope="col">Simulated unwind cost ($)</th></tr></thead><tbody>@MARKET_ROWS@</tbody></table></div>
+<p>A balanced, mandatory one-share unwind probe used identical crossing, fees and inventory penalties for each policy. The costs are simulated, not executed trades or realized P&amp;L. An optional-entry policy abstained for all compared signals under the stated friction.</p>
+<h3>Robotics: ETH EuRoC IMU and Vicon</h3>
+<p>Recorded gyroscope measurements and recorded Vicon orientations were handled at their original clocks by the native Kalman kernels. A causal rule selected a bursty pose-packet subset using prior measured angular rate; a periodic baseline received the same packet count. Packet selection is synthetic. This is not an event-camera pipeline or live feedback validation.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Recorded IMU results"><table><caption>60-second windows, scored on disjoint Vicon timestamps from the same tracker.</caption><thead><tr><th scope="col">Window</th><th scope="col">Pose updates per policy</th><th scope="col">Periodic RMSE (deg)</th><th scope="col">Adaptive RMSE (deg)</th></tr></thead><tbody>@SENSOR_ROWS@</tbody></table></div>
+<p>In the held-out window, the adaptive schedule spent more updates during fast motion but left a longer maximum gap. The reference is withheld motion capture from the same sensor, not an independent camera trajectory. No raw recording files are redistributed.</p></section>
+<section class="group" id="stress"><p class="tag">02 · Frozen paired control study</p><h2>Lower average cost did not mean safer tails</h2>
+<p>Each cell has 1,000 paired episodes. Both policies saw identical exogenous tapes and used the same constraints; only the intensity forecast differed. Calm excitation starts at branching radius 0.25; clustered scenarios can switch to radius 0.85 at a hidden time. Controllers do not see the simulated switch label.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Stress mean and tail comparisons"><table><caption>Mean paired cost and upper 99% CVaR (worst 10 of 1,000).</caption><thead><tr><th scope="col">Regime / track</th><th scope="col">Mean: nominal → aware</th><th scope="col">Paired Δ [95% CI]</th><th scope="col">Mean difference p</th><th scope="col">CVaR: nominal → aware</th></tr></thead><tbody>@STRESS_ROWS@</tbody></table></div>
+<p class="warn">@STRESS_NOTE@</p>
+<p>At the 99th percentile, only ten rows enter each empirical CVaR. Bootstrap intervals and precise drawdown definitions are in the <a href="https://github.com/vsoet/event-driven-filtering-control/tree/main/results/stress">stress report and machine-readable evidence</a>. No result implies a real-market trading edge.</p>
+</section>
+<section class="group" id="boundary"><p class="tag">03 · Policy geometry</p><h2>Where clipping stops being enough</h2>
+<figure><img src="assets/hjb-surface.svg" alt="Comparison of the unconstrained and clipped analytic HJB policies against nominal and intensity-aware MPC at different synthetic state, inventory and intensity settings."><figcaption>The analytic HJB comparison is an exact scalar, frozen-input slice. It is not an exact closed form for the full stochastic constrained problem. CSV and assumptions are in the <a href="https://github.com/vsoet/event-driven-filtering-control/tree/main/results/stress">research archive</a>.</figcaption></figure>
+</section>
+<section class="group" id="native"><p class="tag">04 · Pure C++ vs Python boundary</p><h2>Guarded steady-state performance across nine sizes</h2>
+<p>Each cell times a preallocated C++ hot loop on 100,000 replay events with Eigen's allocation guard enabled. The filter and solve columns are isolated phase medians; their sum need not equal the total median. The binding-inclusive path replays the same kernel and inputs. Exact propagation data, factorization, and fixture generation are prepared beforehand. Cold setup and network or device transport are not included.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Native timing matrix"><table><caption>Latencies in microseconds. Last column: median ADMM iterations, calm / jump.</caption><thead><tr><th scope="col">n × horizon</th><th scope="col">Filter p50</th><th scope="col">QP p50</th><th scope="col">Core p50</th><th scope="col">Core p99</th><th scope="col">Core max</th><th scope="col">Binding p50</th><th scope="col">Core &gt;15 µs</th><th scope="col">Iterations</th></tr></thead><tbody>@NATIVE_ROWS@</tbody></table></div>
+<p class="note">@NATIVE_NOTE@</p>
+<p><a href="https://github.com/vsoet/event-driven-filtering-control/tree/main/results/hotloop">Audit data, parity, and build details</a></p>
+</section>
+<footer>Research prototype. Recorded data are used for offline analysis only. Neither investment performance nor physical real-time guarantees are established.</footer>
+</main></body></html>

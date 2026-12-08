@@ -27,9 +27,10 @@ th:first-child{text-align:left}thead{background:#e7eff7}footer{margin-top:2rem;p
 <p class="tag">Research portfolio &middot; Synthetic benchmarks</p>
 <h1>Event-Driven Filtering &amp; Constrained Control</h1>
 <p>What do bursts in observation timing tell a filter, and when does forecasting those bursts help a controller?</p>
-<nav aria-label="Project resources"><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/reports/working_paper.pdf">Working paper (PDF)</a><a href="https://github.com/vsoet/event-driven-filtering-control">Repository</a><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/docs/reproduction.md">Reproduction</a></nav>
+<nav aria-label="Project resources"><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/reports/working_paper.pdf">Working paper (PDF)</a><a href="https://github.com/vsoet/event-driven-filtering-control">Repository</a><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/docs/reproduction.md">Reproduction</a><a href="flagship/">Recorded data &amp; stress audits</a><a href="playground/">Interactive playground</a></nav>
 </header>
 <main>
+<p class="summary"><strong>New:</strong> <a href="flagship/">Recorded AAPL and EuRoC replays, stress controls, and native scaling</a> · <a href="playground/">Try the Hawkes burst playground</a>.</p>
 <p class="summary">@SUMMARY@</p>
 <section id="filter"><p class="tag">01 &middot; Paired estimation trial</p><h2>When timing carries information</h2>
 <p>For fully observed exogenous clocks with known parameters, event times do not add information about an independent state. When the excitation regime is hidden and affects the state, an event and the preceding silence can change the relative weight of competing models.</p>
@@ -44,5 +45,5 @@ th:first-child{text-align:left}thead{background:#e7eff7}footer{margin-top:2rem;p
 <section id="native"><p class="tag">03 &middot; Native audit</p><h2>Correctness before speed</h2>
 <p>The audited small event-to-action replay measured <strong>@NATIVE_MEDIAN@ &micro;s median</strong>, @NATIVE_P99@ &micro;s p99, and @NATIVE_MAX@ &micro;s maximum, with @NATIVE_MISSES@ over-1-ms calls out of @NATIVE_CALLS@. These are binding-inclusive observations on the audit host, not deployment deadlines.</p>
 <p><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/results/native/latency.json">Full native timing evidence</a></p></section>
-<footer>Academic simulation research. No claims of trading performance, hardware validation or guaranteed real-time operation.</footer>
+<footer>The original benchmarks above are synthetic. Companion recorded-data replays are offline. No claims of trading performance or guaranteed real-time operation.</footer>
 </main></body></html>
