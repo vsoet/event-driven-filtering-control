@@ -27,7 +27,7 @@ th:first-child{text-align:left}thead{background:#e7eff7}footer{margin-top:2rem;p
 <p class="tag">Research portfolio &middot; Synthetic benchmarks</p>
 <h1>Event-Driven Filtering &amp; Constrained Control</h1>
 <p>What do bursts in observation timing tell a filter, and when does forecasting those bursts help a controller?</p>
-<nav aria-label="Project resources"><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/reports/working_paper.pdf">Working paper (PDF)</a><a href="https://github.com/vsoet/event-driven-filtering-control">Repository</a><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/docs/reproduction.md">Reproduction</a><a href="flagship/">Recorded data &amp; stress audits</a><a href="playground/">Interactive playground</a></nav>
+<nav aria-label="Project resources"><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/reports/working_paper.pdf">Working paper (PDF)</a><a href="https://github.com/vsoet/event-driven-filtering-control">Repository</a><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/docs/reproduction.md">Reproduction</a><a href="flagship/">Recorded data &amp; stress audits</a><a href="playground/">Interactive playground</a><a href="#assumptions">Assumptions</a></nav>
 </header>
 <main>
 <p class="summary"><strong>New:</strong> <a href="flagship/">Recorded AAPL and EuRoC replays, stress controls, and native scaling</a> · <a href="playground/">Try the Hawkes burst playground</a>.</p>
@@ -50,5 +50,24 @@ th:first-child{text-align:left}thead{background:#e7eff7}footer{margin-top:2rem;p
 <section id="native"><p class="tag">03 &middot; Native audit</p><h2>Correctness before speed</h2>
 <p>The audited small event-to-action replay measured <strong>24.9 &micro;s median</strong>, 258.6 &micro;s p99, and 422.9 &micro;s maximum, with 0 over-1-ms calls out of 320. These are binding-inclusive observations on the audit host, not deployment deadlines.</p>
 <p><a href="https://github.com/vsoet/event-driven-filtering-control/blob/main/results/native/latency.json">Full native timing evidence</a></p></section>
+<section id="assumptions"><p class="tag">04 &middot; Model audit</p><h2>Assumptions and what changes when they are relaxed</h2>
+<p>The synthetic studies isolate mechanisms under controlled conditions. The recorded replays test a narrower question: whether the same methods transfer to particular observed streams. The extensions below are marked as tested or proposed.</p>
+<h3>Arrival law and timing information</h3>
+<p><strong>Why use it:</strong> Exponential, subcritical Hawkes excitation gives a tractable model of clustered arrivals with a finite-dimensional memory state. Known, exogenous arrivals and linear-Gaussian state dynamics give an exact Kalman reference. If arrivals are independent of the state and its unknown parameters, their timing adds no state information beyond the measurement schedule.</p>
+<p><strong>Tested relaxation:</strong> When a hidden regime affected both arrivals and state, the particle filter reduced RMSE from 0.24263 to 0.12117 relative to the fixed-model Kalman filter. Holding the regime model fixed in an exact mixture, adding timing reduced RMSE only from 0.12052 to 0.11868. The larger gain therefore cannot be attributed to timing alone. The matched Kalman model slightly outperformed the particle approximation when the model was known.</p>
+<p><strong>Proposed check:</strong> Compare exponential and multi-timescale kernels against a time-of-day activity baseline on untouched sessions. At a fixed mark model, measure the added value of both arrivals and silence using out-of-sample likelihood and forecasting error.</p>
+<h3>Paired inputs and risk objectives</h3>
+<p><strong>Why use them:</strong> Feeding both controllers the same exogenous event tapes and enforcing the same limits isolates the effect of the intensity forecast. This is valid in the simulator, where actions do not modify that tape. The closed-form HJB is a reference for a scalar frozen-input slice.</p>
+<p><strong>Tested relaxation:</strong> In hidden clustered stress, the intensity-aware policy lowered mean inventory cost from 0.1515 to 0.0497, but the mean of the worst 1% of costs rose from 0.8051 to 1.3006. Mean performance did not establish tail protection.</p>
+<p><strong>Proposed check:</strong> Predefine a tail-risk acceptance criterion, then vary simulated fill probability and market impact so inventory actions can affect execution rather than assuming the tape is unchanged. Use paired exogenous innovations and report mean, tail and limit violations separately.</p>
+<h3>Recorded measurements and sampled execution</h3>
+<p><strong>Why use them:</strong> One public AAPL session preserves actual trade timestamps while making the offline comparison reproducible. The bench study uses recorded gyro and motion capture with an equal packet budget; software packet selection isolates scheduling from sensor hardware.</p>
+<p><strong>Tested relaxation:</strong> On the AAPL holdout the event particle filter beat fixed-clock Kalman on one-second price MAE, but quote persistence beat both. Under irregular adaptive pose selection, held-out attitude RMSE rose from 0.4441° to 0.4848° versus equal-count periodic selection.</p>
+<p><strong>Proposed check:</strong> Use independent market sessions and additional recorded sensor sequences. Keep persistence as a market baseline, and compare sensor schedules at equal packet budget and equal maximum gap.</p>
+<h3>Latency and workload</h3>
+<p><strong>Why preallocate:</strong> Preparing propagation and solver factors before dispatch makes steady-state kernel comparisons repeatable. It excludes cold setup and sensor, network or exchange transport.</p>
+<p><strong>Tested relaxation:</strong> Across nine state-dimension and horizon combinations, 316,385 of 900,000 pure-C++ hot-loop calls exceeded 15 &micro;s. At two states and horizon ten, the median was 5.72 &micro;s and p99 was 24.88 &micro;s. Median latency did not establish a deadline guarantee.</p>
+<p><strong>Proposed check:</strong> Profile cold starts, asynchronous I/O, longer horizons and burst arrivals together. Report tail latency, deadline misses and solver feasibility, not just the median.</p>
+<p><a href="flagship/">Recorded-replay methods and stress-test results</a></p></section>
 <footer>The original benchmarks above are synthetic. Companion recorded-data replays are offline. No claims of trading performance or guaranteed real-time operation.</footer>
 </main></body></html>
